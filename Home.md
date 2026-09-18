@@ -17,6 +17,10 @@ The Pellet Boss WiFi controller POSTs telemetry to `makgrillsmobile.com` every f
      DNS rewrite: makgrillsmobile.com → your HA IP
 ```
 
+## Dashboard — one-click setup
+
+After installing, go to **Settings → Devices → MAK Grill** and press the **Create Dashboard** button. A fully configured dashboard with gauge, controls, probes, history graph, and diagnostics appears in your sidebar. See the [[Dashboard Guide]] for details or manual setup.
+
 ## Wiki pages
 
 - **[[Setup Guide]]** — Step-by-step installation and DNS configuration for various routers

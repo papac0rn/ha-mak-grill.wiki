@@ -107,6 +107,14 @@ You should get back a quoted command string like:
 "setPoint=225&potStatus=&cookMode=1&zoneProbe=1&power=1"
 ```
 
+## Step 5: Create the dashboard
+
+1. Go to **Settings → Devices → MAK Grill**
+2. Find the **Create Dashboard** button (under Configuration)
+3. Press it — a fully configured dashboard appears in your sidebar
+
+See the [[Dashboard Guide]] for manual setup or customization.
+
 ## Entities reference
 
 | Entity | Type | Description |
@@ -125,3 +133,4 @@ You should get back a quoted command string like:
 | Power | Switch | Power on/off (with cooldown interlock) |
 | Cook Mode | Select | Smoke / Grill / Sear |
 | Zone Probe | Select | Which probe controls the zone |
+| Create Dashboard | Button | One-press setup — creates a complete dashboard in your sidebar |
