@@ -237,6 +237,7 @@ views:
 - **Adjust hours_to_show** — For a long brisket cook, try `hours_to_show: 18` or `24`. For quick grilling, `4` or `6` is plenty.
 - **Entity names** — The entity IDs above assume your integration is named "MAK Grill" during setup. If you used a different name, your entity IDs will differ (check **Developer Tools → States** to find yours).
 - **Grill Buddy** — For "alert me when probe 1 hits 203°F" functionality, check out [Grill Buddy](https://github.com/jeroenterheerdt/grillbuddy) which works on top of any HA temperature sensor, including the ones this integration provides.
+- **meater-in-local-haos** — A local-first cooking assistant for HA with guided cooks, AI recipe building, and cook history. Works with any HA temperature sensor — just point it at your MAK Grill probe entities. See [R00S/meater-in-local-haos](https://github.com/R00S/meater-in-local-haos).
 
 ## Screenshots
 
