@@ -20,6 +20,7 @@ The Pellet Boss WiFi controller POSTs telemetry to `makgrillsmobile.com` every f
 ## Wiki pages
 
 - **[[Setup Guide]]** — Step-by-step installation and DNS configuration for various routers
+- **[[Dashboard Guide]]** — Build a dashboard to monitor and control your grill, with copy-paste YAML
 - **[[Network Hardening]]** — Lock down the grill with firewall rules, DHCP reservations, and VLAN isolation
 - **[[Troubleshooting]]** — Common issues and how to fix them
 - **[[Protocol Reference]]** — Full technical details of the Pellet Boss WiFi HTTP protocol
