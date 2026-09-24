@@ -30,27 +30,47 @@ Here's a layout that gives you everything at a glance, organized into logical se
 
 The centerpiece — a gauge card showing pit temperature with color zones.
 
-1. **Add Card → Gauge**
-2. Entity: `sensor.mak_grill_pit_temperature`
-3. Configure the segments:
+Since v1.3.1 the temperature sensors read *unknown* while the grill is off, and a plain gauge shows a "non-numeric" warning when that happens. Wrap it in a conditional card so it only appears while there's a reading, and add a small status card that takes its place when the grill is off:
 
 ```yaml
-type: gauge
-entity: sensor.mak_grill_pit_temperature
-name: Pit Temperature
-unit: °F
-needle: true
-min: 0
-max: 600
-segments:
-  - from: 0
-    color: "#43a047"
-  - from: 200
-    color: "#ffa600"
-  - from: 350
-    color: "#db4437"
-  - from: 450
-    color: "#9c27b0"
+type: conditional
+conditions:
+  - condition: state
+    entity: sensor.mak_grill_temperature
+    state_not: [unknown, unavailable]
+card:
+  type: gauge
+  entity: sensor.mak_grill_temperature
+  name: Pit Temperature
+  unit: °F
+  needle: true
+  min: 0
+  max: 600
+  segments:
+    - from: 0
+      color: "#43a047"
+    - from: 200
+      color: "#ffa600"
+    - from: 350
+      color: "#db4437"
+    - from: 450
+      color: "#9c27b0"
+```
+
+```yaml
+type: conditional
+conditions:
+  - condition: state
+    entity: sensor.mak_grill_temperature
+    state: [unknown, unavailable]
+card:
+  type: entities
+  title: Pit Temperature
+  entities:
+    - entity: binary_sensor.mak_grill_connected
+      name: Connected
+    - entity: sensor.mak_grill_power_state
+      name: Power State
 ```
 
 ### Controls card
@@ -98,7 +118,7 @@ type: history-graph
 title: Cook History
 hours_to_show: 12
 entities:
-  - entity: sensor.mak_grill_pit_temperature
+  - entity: sensor.mak_grill_temperature
     name: Pit Temp
   - entity: sensor.mak_grill_probe_1
     name: Probe 1
@@ -155,22 +175,41 @@ title: MAK Grill
 views:
   - title: MAK Grill
     cards:
-      - type: gauge
-        entity: sensor.mak_grill_pit_temperature
-        name: Pit Temperature
-        unit: °F
-        needle: true
-        min: 0
-        max: 600
-        segments:
-          - from: 0
-            color: "#43a047"
-          - from: 200
-            color: "#ffa600"
-          - from: 350
-            color: "#db4437"
-          - from: 450
-            color: "#9c27b0"
+      - type: conditional
+        conditions:
+          - condition: state
+            entity: sensor.mak_grill_temperature
+            state_not: [unknown, unavailable]
+        card:
+          type: gauge
+          entity: sensor.mak_grill_temperature
+          name: Pit Temperature
+          unit: °F
+          needle: true
+          min: 0
+          max: 600
+          segments:
+            - from: 0
+              color: "#43a047"
+            - from: 200
+              color: "#ffa600"
+            - from: 350
+              color: "#db4437"
+            - from: 450
+              color: "#9c27b0"
+      - type: conditional
+        conditions:
+          - condition: state
+            entity: sensor.mak_grill_temperature
+            state: [unknown, unavailable]
+        card:
+          type: entities
+          title: Pit Temperature
+          entities:
+            - entity: binary_sensor.mak_grill_connected
+              name: Connected
+            - entity: sensor.mak_grill_power_state
+              name: Power State
       - type: entities
         title: Controls
         entities:
@@ -197,7 +236,7 @@ views:
         title: Cook History
         hours_to_show: 12
         entities:
-          - entity: sensor.mak_grill_pit_temperature
+          - entity: sensor.mak_grill_temperature
             name: Pit Temp
           - entity: sensor.mak_grill_probe_1
             name: Probe 1
