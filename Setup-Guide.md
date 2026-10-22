@@ -79,22 +79,37 @@ address=/makgrillsmobile.com/<your HA IP>
 
 Restart dnsmasq.
 
-## Step 3: Add the integration in HA
+## Step 3: Find your grill's IP address
+
+Home Assistant only listens to your grill (v1.4.0+), so it needs the grill's address on your network:
+
+1. Turn the grill on so it joins your Wi-Fi
+2. Open your router's app or web page and find the list of connected devices (**Clients**, **Connected devices**, **Attached devices** or **DHCP leases**, depending on the brand)
+3. Look for a device named **MAK-WiFi** followed by letters and numbers (for example `MAK-WiFiCD240B`)
+4. Write down its IP address
+
+**Make it permanent:** in the same screen, reserve that address for the grill (**Reserve IP**, **Fixed IP address**, **Static lease** or **DHCP reservation**). On TP-Link Omada: **Clients → MAK-WiFi… → Config → Use Fixed IP Address**. See [[Network Hardening]] for more.
+
+**Updating from v1.3.x?** After the update, turn the grill on and open **Settings → System → Logs**, then search for `mak_grill`. The line *Refused a POST to /GrillService/Service from …* shows the grill's address. Enter it under **Settings → Devices & Services → MAK Grill → ⋮ → Reconfigure**.
+
+## Step 4: Add the integration in HA
 
 1. Go to **Settings → Devices & Services → Add Integration**
 2. Search for **MAK Grill**
-3. Enter a name for your grill (e.g., "MAK Grill", "Backyard Smoker")
+3. Enter a name for your grill (e.g., "MAK Grill", "Backyard Smoker") and the grill's IP address from Step 3
 4. Click **Submit**
+
+To change the address later: **Settings → Devices & Services → MAK Grill → ⋮ → Reconfigure**.
 
 Entities appear immediately. They'll populate with real data once the grill powers on and sends its first POST.
 
-## Step 4: Verify
+## Step 5: Verify
 
 1. Power on your grill
 2. Within a few seconds, check that `binary_sensor.mak_grill_connected` turns **ON**
 3. Temperature sensors should start showing real values
 
-You can also test without the grill using curl:
+You can also test without the grill using curl. Since v1.4.0 the request must come from the configured grill address, so temporarily enter your computer's IP under **Reconfigure**, and put the grill's address back afterwards:
 
 ```bash
 curl -X POST \
@@ -107,13 +122,13 @@ You should get back a quoted command string like:
 "setPoint=225&potStatus=&cookMode=1&zoneProbe=1&power=1"
 ```
 
-## Step 5: Create the dashboard
+## Step 6: Create the dashboard
 
-1. Go to **Settings → Devices → MAK Grill**
-2. Find the **Create Dashboard** button (under Configuration)
-3. Press it — a fully configured dashboard appears in your sidebar
+1. **Settings → Dashboards → + Add dashboard → New dashboard from scratch**, title it **MAK Grill**, click **Create**
+2. Open it from the sidebar, click the **pencil** icon, then **⋮ → Raw configuration editor**
+3. Delete what's there, paste the dashboard YAML from the [README](https://github.com/papac0rn/ha-mak-grill#dashboard), click **Save**, close with **X**, and click **Done**
 
-See the [[Dashboard Guide]] for manual setup or customization.
+See the [[Dashboard Guide]] for screenshots of each card and customization.
 
 ## Entities reference
 
@@ -133,4 +148,3 @@ See the [[Dashboard Guide]] for manual setup or customization.
 | Power | Switch | Power on/off (with cooldown interlock) |
 | Cook Mode | Select | Smoke / Grill / Sear |
 | Zone Probe | Select | Which probe controls the zone |
-| Create Dashboard | Button | One-press setup — creates a complete dashboard in your sidebar |

@@ -2,15 +2,19 @@
 
 Once the MAK Grill integration is installed and your grill is posting to HA, you'll want a dashboard to monitor and control it. This guide walks through creating a dedicated MAK Grill dashboard.
 
-## One-click setup (v1.3.0+)
+## Quick setup: copy and paste the whole dashboard
 
-The integration includes a **Create Dashboard** button that builds the entire dashboard for you:
+The fastest way to get every card below is to paste the complete dashboard in one go. It takes about two minutes:
 
-1. Go to **Settings → Devices → MAK Grill**
-2. Find the **Create Dashboard** button (under Configuration)
-3. Press it — a fully configured "MAK Grill" dashboard appears in your sidebar
+1. **Settings → Dashboards → + Add dashboard → New dashboard from scratch**, title it **MAK Grill**, click **Create**
+2. Open the new dashboard from the sidebar and click the **pencil** icon (top right)
+3. Click **⋮** (top right) → **Raw configuration editor**
+4. Select everything in the editor (**Ctrl+A** / **Cmd+A**) and delete it
+5. Copy the full dashboard YAML from the [README's Dashboard section](https://github.com/papac0rn/ha-mak-grill#dashboard) (hover over it and click the copy icon), paste it in, click **Save**, close the editor with **X**, and click **Done**
 
-That's it. The button creates the dashboard with all the cards described below, using the correct entity IDs for your grill.
+If you named your grill something other than "MAK Grill", change every `mak_grill` in the YAML to match your entity IDs before saving.
+
+> The **Create Dashboard** button from v1.3.0–v1.3.4 was removed in v1.4.0. Dashboards it made earlier keep working.
 
 ## Manual setup
 

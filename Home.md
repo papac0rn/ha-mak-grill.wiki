@@ -17,9 +17,13 @@ The Pellet Boss WiFi controller POSTs telemetry to `makgrillsmobile.com` every f
      DNS rewrite: makgrillsmobile.com → your HA IP
 ```
 
-## Dashboard — one-click setup
+## Dashboard — copy and paste
 
-After installing, go to **Settings → Devices → MAK Grill** and press the **Create Dashboard** button. A fully configured dashboard with gauge, controls, probes, history graph, and diagnostics appears in your sidebar. See the [[Dashboard Guide]] for details or manual setup.
+Make an empty dashboard, open its **Raw configuration editor**, and paste the complete dashboard YAML from the [README](https://github.com/papac0rn/ha-mak-grill#dashboard). You get a gauge, controls, probes, history graph, and diagnostics in about two minutes. Step-by-step instructions are in the [[Dashboard Guide]].
+
+## Updating to v1.4.0
+
+v1.4.0 only accepts the grill's own IP address, so after updating enter it under **Settings → Devices & Services → MAK Grill → ⋮ → Reconfigure**. See [[Setup Guide]] → "Find your grill's IP address".
 
 ## Wiki pages
 

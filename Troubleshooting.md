@@ -1,5 +1,9 @@
 # Troubleshooting
 
+## Grill stopped connecting after updating to v1.4.0
+
+v1.4.0 only accepts POSTs from the grill's own IP address. If none is set, a repair notice says so; if the grill's address changed, the log shows *Refused a POST to /GrillService/Service from <address>*. Enter the grill's address under **Settings → Devices & Services → MAK Grill → ⋮ → Reconfigure**, and reserve it on your router. See [[Setup Guide]] → Step 3.
+
 ## Grill not connecting / entities stay "unavailable"
 
 ### Check the DNS rewrite
