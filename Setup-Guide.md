@@ -31,9 +31,9 @@ The Pellet Boss controller resolves `makgrillsmobile.com` to find its server. Yo
 
 1. Log into the Omada controller
 2. Go to **Settings → Wired Networks → LAN → DHCP Server** (for the VLAN/network the grill is on)
-3. Set the **DNS server** to the router's own IP (e.g., `192.168.10.1`)
+3. Set the **DNS server** to the router's own IP (e.g., `192.168.50.1`)
 4. Go to **Settings → Profiles → DNS Records** (or your router's static DNS entries)
-5. Add a record: `makgrillsmobile.com` → `<your HA IP>` (e.g., `192.168.1.200`)
+5. Add a record: `makgrillsmobile.com` → `<your HA IP>` (e.g., `192.168.0.20`)
 
 > **Note:** If your grill is on a separate VLAN (recommended), the grill's DNS queries go to the router on its own VLAN, the router resolves `makgrillsmobile.com` to your HA IP, and the grill's POST crosses VLANs to reach HA. Make sure inter-VLAN routing allows traffic from the grill's subnet to HA's subnet on port 80.
 
@@ -85,7 +85,7 @@ Home Assistant only listens to your grill (v1.4.0+), so it needs the grill's add
 
 1. Turn the grill on so it joins your Wi-Fi
 2. Open your router's app or web page and find the list of connected devices (**Clients**, **Connected devices**, **Attached devices** or **DHCP leases**, depending on the brand)
-3. Look for a device named **MAK-WiFi** followed by letters and numbers (for example `MAK-WiFiCD240B`)
+3. Look for a device named **MAK-WiFi** followed by letters and numbers (for example `MAK-WiFiAB12CD`)
 4. Write down its IP address
 
 **Make it permanent:** in the same screen, reserve that address for the grill (**Reserve IP**, **Fixed IP address**, **Static lease** or **DHCP reservation**). On TP-Link Omada: **Clients → MAK-WiFi… → Config → Use Fixed IP Address**. See [[Network Hardening]] for more.

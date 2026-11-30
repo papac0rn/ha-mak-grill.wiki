@@ -26,7 +26,7 @@ Standard form-encoded body (`application/x-www-form-urlencoded`).
 
 | Field | Type | Example | Description |
 |-------|------|---------|-------------|
-| `GrillId` | String | `WiFiCD240B` | Unique grill identifier (typically "WiFi" + last 6 hex of MAC) |
+| `GrillId` | String | `WiFiAB12CD` | Unique grill identifier (typically "WiFi" + last 6 hex of MAC) |
 | `Temp` | Integer | `275` | Current pit temperature in °F |
 | `Power` | String | `ON` | Current power state |
 | `Probe1` | Integer | `165` | Meat probe 1 temperature in °F (0 = not connected) |
@@ -53,7 +53,7 @@ Standard form-encoded body (`application/x-www-form-urlencoded`).
 ### Example request body
 
 ```
-GrillId=WiFiCD240B&Temp=275&Power=ON&Probe1=165&Probe2=0&Probe3=0&GrillFlags=ATSET
+GrillId=WiFiAB12CD&Temp=275&Power=ON&Probe1=165&Probe2=0&Probe3=0&GrillFlags=ATSET
 ```
 
 ## Response (server → grill)

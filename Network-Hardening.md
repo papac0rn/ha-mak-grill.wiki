@@ -9,7 +9,7 @@ Lock the grill's IP so firewall rules and DNS settings always apply.
 1. Find your grill's MAC address (it starts with `68:27:19` for MAK WiFi controllers)
 2. In your router's DHCP settings, create a static lease:
    - MAC: `68:27:19:XX:XX:XX`
-   - IP: Pick a fixed address on the grill's VLAN (e.g., `192.168.10.55`)
+   - IP: Pick a fixed address on the grill's VLAN (e.g., `192.168.50.60`)
 3. Reboot the grill to pick up the reservation
 
 ### Omada example
@@ -33,7 +33,7 @@ Neither of these touch the WAN interface, so blocking all WAN access has zero im
 1. **Create an IP Group** for the grill:
    - **Settings → Profiles → Groups → IP Group**
    - Name: `MakGrill`
-   - Add the grill's IP (e.g., `192.168.10.55/32`)
+   - Add the grill's IP (e.g., `192.168.50.60/32`)
 
 2. **Create an ACL rule**:
    - **Settings → Firewall → ACL → LAN → WAN**
@@ -72,7 +72,7 @@ In the UniFi controller:
 
 If you haven't already, putting IoT devices on a separate VLAN is the strongest isolation:
 
-1. Create an IoT VLAN (e.g., VLAN 10, subnet `192.168.10.0/24`)
+1. Create an IoT VLAN (e.g., VLAN 50, subnet `192.168.50.0/24`)
 2. Put the grill's WiFi SSID on that VLAN
 3. Allow the grill's IP to reach HA's IP on port 80 (inter-VLAN routing rule)
 4. Block all other cross-VLAN traffic from IoT
@@ -87,7 +87,7 @@ Force the grill to use your router's DNS (which has the `makgrillsmobile.com` re
 ### Option 1: DHCP DNS setting
 
 Set the DNS server in your DHCP scope for the grill's VLAN to the router's own IP:
-- Omada: **Settings → Wired Networks → LAN → DHCP Server → DNS Server** → router IP (e.g., `192.168.10.1`)
+- Omada: **Settings → Wired Networks → LAN → DHCP Server → DNS Server** → router IP (e.g., `192.168.50.1`)
 
 The grill uses DHCP-assigned DNS, so this is usually sufficient.
 
